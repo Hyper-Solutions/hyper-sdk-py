@@ -61,7 +61,8 @@ class SbsdInput:
         self.ip = ip
         self.context = context
         # script_url is the absolute src of the SBSD script tag, query included.
-        # Required on every request, with or without a context: the API rejects
-        # an sbsd request without it. The fingerprint's resource-timing signal
-        # carries the script's own entry the way a browser's does.
+        # Required on every request, with or without a context:
+        # generate_sbsd_data raises ValueError without it. The fingerprint's
+        # resource-timing signal carries the script's own entry the way a
+        # browser's does.
         self.script_url = script_url

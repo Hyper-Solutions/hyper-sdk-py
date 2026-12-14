@@ -49,7 +49,7 @@ def telemetry_input(context="", j=""):
                           accept_language="", context=context, script="", script_url="", j=j)
 
 
-def sbsd_input(script_url=""):
+def sbsd_input(script_url="https://example.com/abc.js?v=1"):
     return SbsdInput(user_agent="", uuid="", page_url="", o_cookie="", script="",
                      accept_language="", ip="", script_url=script_url)
 
@@ -105,16 +105,23 @@ class SyncResults(unittest.TestCase):
         s, _ = self.session({"payload": "p"})
         self.assertIsNone(s.generate_reese84_sensor(reese_input()).client_hints)
 
-    def test_strict_and_script_url_only_sent_when_set(self):
+    def test_strict_only_sent_when_set_script_url_always_sent(self):
         s, sent = self.session(dict(KASADA_BODY, context="c"))
         s.generate_kasada_payload(kasada_input())
         s.generate_kasada_payload(kasada_input(strict=True))
-        s.generate_sbsd_data(sbsd_input())
         s.generate_sbsd_data(sbsd_input(script_url="https://example.com/abc.js?v=1"))
         self.assertNotIn("strict", sent[0])
         self.assertIs(sent[1]["strict"], True)
-        self.assertNotIn("scriptUrl", sent[2])
-        self.assertEqual(sent[3]["scriptUrl"], "https://example.com/abc.js?v=1")
+        self.assertEqual(sent[2]["scriptUrl"], "https://example.com/abc.js?v=1")
+
+    def test_sbsd_without_script_url_is_rejected_before_any_request(self):
+        s, sent = self.session(BODY)
+        with self.assertRaisesRegex(ValueError, "script_url"):
+            s.generate_sbsd_data(sbsd_input(script_url=""))
+        with self.assertRaisesRegex(ValueError, "script_url"):
+            s.generate_sbsd_data(SbsdInput(user_agent="", uuid="", page_url="", o_cookie="", script="",
+                                           accept_language="", ip=""))
+        self.assertEqual(sent, [])
 
     def test_telemetry_wire_and_endpoints(self):
         # the flat sensor request plus "j", as /v1/telemetry binds it, and each

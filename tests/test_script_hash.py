@@ -49,7 +49,8 @@ def sensor_input(script=SCRIPT, context=""):
 
 def sbsd_input(script=SCRIPT, context=""):
     return SbsdInput(user_agent="ua", uuid="uuid", page_url="https://example.com/", o_cookie="o", script=script,
-                     accept_language="en-US", ip="1.2.3.4", context=context)
+                     accept_language="en-US", ip="1.2.3.4", context=context,
+                     script_url="https://example.com/sbsd.js?v=1")
 
 
 def telemetry_input(script=SCRIPT):
@@ -92,7 +93,7 @@ CALLS = (
         "pageUrl": "https://example.com/", "script": SCRIPT, "context": ""}),
     ("sbsd", sbsd_input, "generate_sbsd_data", lambda i: {
         "userAgent": "ua", "uuid": "uuid", "pageUrl": "https://example.com/", "o": "o", "script": SCRIPT,
-        "acceptLanguage": "en-US", "ip": "1.2.3.4", "context": ""}),
+        "scriptUrl": "https://example.com/sbsd.js?v=1", "acceptLanguage": "en-US", "ip": "1.2.3.4", "context": ""}),
     ("reese84", reese_input, "generate_reese84_sensor", lambda i: {
         "userAgent": "ua", "acceptLanguage": "en-US", "ip": "1.2.3.4", "scriptUrl": "https://example.com/r.js",
         "pageUrl": "https://example.com/", "pow": "pow", "script": SCRIPT}),
