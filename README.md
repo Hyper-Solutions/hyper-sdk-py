@@ -132,7 +132,7 @@ result = await session.generate_sensor_data(SensorInput(
 
 ### SBSD
 
-Generate **SBSD** payloads. The first request of a session sends the script, later ones send the returned context. A hard block (an SBSD POST with a `t` parameter) always sends the script with an empty context, never one from an earlier request:
+Generate **SBSD** payloads. The first request of a session sends the script, later ones send the returned context. Every request sends `script_url`. A hard block (an SBSD POST with a `t` parameter) always sends the script with an empty context, never one from an earlier request:
 
 ```python
 from hyper_sdk import SbsdInput
@@ -140,9 +140,9 @@ from hyper_sdk import SbsdInput
 result = session.generate_sbsd_data(SbsdInput(
     # other sbsd input fields
     script=script,
-    script_url=script_url,  # optional: absolute src of the SBSD script tag, query included
+    script_url=script_url,  # required on every request: absolute src of the SBSD script tag, query included
 ))
-# POST result.payload; pass result.context in the next SbsdInput instead of script
+# POST result.payload; pass result.context in the next SbsdInput instead of script, with the same script_url
 ```
 
 ### Handling Sec-Cpt Challenges
