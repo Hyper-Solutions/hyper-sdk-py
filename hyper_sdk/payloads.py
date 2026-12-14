@@ -38,19 +38,17 @@ def telemetry_params_payload(input_data: TelemetryParamsInput) -> Dict[str, Any]
 
 
 def sbsd_payload(input_data: SbsdInput) -> Dict[str, Any]:
-    payload = {
+    return {
         'userAgent': input_data.user_agent,
         'uuid': input_data.uuid,
         'pageUrl': input_data.page_url,
         'o': input_data.o_cookie,
         'script': input_data.script,
+        'scriptUrl': input_data.script_url,
         'acceptLanguage': input_data.accept_language,
         'ip': input_data.ip,
         'context': input_data.context,
     }
-    if input_data.script_url:
-        payload['scriptUrl'] = input_data.script_url
-    return payload
 
 
 def pixel_payload(input_data: PixelInput) -> Dict[str, Any]:
