@@ -110,18 +110,13 @@ class SyncResults(unittest.TestCase):
         s.generate_kasada_payload(kasada_input())
         s.generate_kasada_payload(kasada_input(strict=True))
         s.generate_sbsd_data(sbsd_input(script_url="https://example.com/abc.js?v=1"))
+        s.generate_sbsd_data(SbsdInput(user_agent="", uuid="", page_url="", o_cookie="", script="",
+                                       accept_language="", ip=""))
         self.assertNotIn("strict", sent[0])
         self.assertIs(sent[1]["strict"], True)
         self.assertEqual(sent[2]["scriptUrl"], "https://example.com/abc.js?v=1")
-
-    def test_sbsd_without_script_url_is_rejected_before_any_request(self):
-        s, sent = self.session(BODY)
-        with self.assertRaisesRegex(ValueError, "script_url"):
-            s.generate_sbsd_data(sbsd_input(script_url=""))
-        with self.assertRaisesRegex(ValueError, "script_url"):
-            s.generate_sbsd_data(SbsdInput(user_agent="", uuid="", page_url="", o_cookie="", script="",
-                                           accept_language="", ip=""))
-        self.assertEqual(sent, [])
+        # Never left out: the API answers a request without one, not the SDK.
+        self.assertEqual(sent[3]["scriptUrl"], "")
 
     def test_telemetry_wire_and_endpoints(self):
         # the flat sensor request plus "j", as /v1/telemetry binds it, and each

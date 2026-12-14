@@ -38,9 +38,6 @@ def telemetry_params_payload(input_data: TelemetryParamsInput) -> Dict[str, Any]
 
 
 def sbsd_payload(input_data: SbsdInput) -> Dict[str, Any]:
-    if not input_data.script_url:
-        raise ValueError("Missing script_url: the absolute src of the SBSD script tag, query included, "
-                         "is required on every sbsd request")
     return {
         'userAgent': input_data.user_agent,
         'uuid': input_data.uuid,
